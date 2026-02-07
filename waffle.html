@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Shreya 🌹</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  background: linear-gradient(120deg, #ff758c, #ff7eb3);
+  height: 100vh;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+}
+
+.container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+}
+
+button {
+  background: #ff4d6d;
+  border: none;
+  padding: 15px 28px;
+  border-radius: 30px;
+  font-size: 18px;
+  color: white;
+  cursor: pointer;
+  margin-top: 30px;
+}
+
+.slide {
+  display: none;
+  font-size: 24px;
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rose {
+  font-size: 90px;
+}
+
+.heart {
+  position: absolute;
+  font-size: 22px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { bottom: -10%; opacity: 1; }
+  100% { bottom: 110%; opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="perfect.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+  <!-- SLIDES -->
+  <div class="slide">Hey Shreya… 🌸</div>
+  <div class="slide">I made something just for you 💖</div>
+  <div class="slide">You’re cute… like dangerously cute 😌</div>
+  <div class="slide">You make normal days feel magical 💕</div>
+  <div class="slide">I smile like an idiot because of you 🥰</div>
+  <div class="slide">And honestly… I love that about you 💖</div>
+  <div class="slide rose">🌹</div>
+
+  <div class="slide">
+    Happy Rose Day, my Jenny Babu 💖<br><br>
+    This rose is for the girl who makes my world softer, brighter, and happier.<br><br>
+    — with love, <b>Akib</b> 💕
+  </div>
+
+  <!-- VALENTINE -->
+  <div class="slide">
+    <button onclick="valentineYes()">Will you be my Valentine? 💍</button>
+  </div>
+
+  <!-- YES RESPONSE -->
+  <div class="slide">
+    YAYYY 😍💖<br><br>
+    I knew you’d say yes!<br>
+    You’re officially my Valentine now 😌🌹
+  </div>
+
+  <!-- SECRET FINAL SLIDE -->
+  <div class="slide">
+    I love you, Shreya ❤️<br><br>
+    More than words.<br>
+    More than roses.<br>
+    More than yesterday.<br><br>
+    Forever yours,<br>
+    <b>Akib</b> 💕
+  </div>
+
+  <!-- BUTTONS -->
+  <button id="startBtn" onclick="start()">Tap to start 🎵</button>
+  <button id="nextBtn" onclick="nextSlide()" style="display:none;">Next 💖</button>
+
+</div>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let current = 0;
+
+const nextTexts = [
+  "Next 💖",
+  "Keep going 😌",
+  "Just one more 💕",
+  "Smile a little 🥰",
+  "Trust me 😏",
+  "Almost there 🌹",
+  "This one’s special 💖",
+  "Wait for it 😍"
+];
+
+function start() {
+  document.getElementById("bgMusic").play();
+  document.getElementById("startBtn").style.display = "none";
+  document.getElementById("nextBtn").style.display = "inline-block";
+  showSlide();
+  setInterval(createFloatingHeart, 900);
+}
+
+function showSlide() {
+  slides.forEach(s => s.style.display = "none");
+  slides[current].style.display = "block";
+
+  // Change next button text
+  document.getElementById("nextBtn").innerText =
+    nextTexts[Math.min(current, nextTexts.length - 1)];
+
+  // Hide next button on Valentine & final slide
+  if (slides[current].querySelector("button") || current === slides.length - 1) {
+    document.getElementById("nextBtn").style.display = "none";
+  } else {
+    document.getElementById("nextBtn").style.display = "inline-block";
+  }
+}
+
+function nextSlide() {
+  if (current < slides.length - 1) {
+    current++;
+    showSlide();
+  }
+}
+
+function valentineYes() {
+  explodeHearts();
+  current++;
+  showSlide();
+}
+
+function createFloatingHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = Math.random() > 0.5 ? "💖" : "🌹";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+
+function explodeHearts() {
+  for (let i = 0; i < 30; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = "50%";
+    heart.style.bottom = "50%";
+    heart.style.fontSize = "30px";
+    heart.style.animation = "float 2s linear";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 2000);
+  }
+}
+</script>
+
+</body>
+</html>
